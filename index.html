@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>REXX MEN'S WEAR – SMTP &amp; Auth API Explorer</title>
+  <style>
+    :root {
+      --sky-dark: #0369a1;
+      --sky-primary: #0284c7;
+      --sky-bright: #0ea5e9;
+      --sky-light: #38bdf8;
+      --sky-tint: #f0f9ff;
+      --sky-border: #bae6fd;
+      --ink: #0f172a;
+      --muted: #475569;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background: var(--sky-tint);
+      color: var(--ink);
+    }
+    header {
+      background: linear-gradient(135deg, var(--sky-dark) 0%, var(--sky-bright) 60%, var(--sky-light) 100%);
+      color: #fff;
+      padding: 40px 20px;
+      text-align: center;
+    }
+    header .pill {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    header h1 {
+      margin: 0 0 8px;
+      font-size: 30px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+    header p {
+      margin: 0 auto;
+      max-width: 720px;
+      color: #e0f2fe;
+      font-size: 15px;
+      line-height: 1.5;
+    }
+    .container {
+      max-width: 1120px;
+      margin: 28px auto;
+      padding: 0 18px 56px;
+    }
+    .notice {
+      background: #ffffff;
+      border-left: 4px solid var(--sky-bright);
+      border-top: 1px solid var(--sky-border);
+      border-right: 1px solid var(--sky-border);
+      border-bottom: 1px solid var(--sky-border);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 24px;
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+    .notice strong { color: var(--ink); }
+    .card {
+      background: #ffffff;
+      border: 1px solid var(--sky-border);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 24px;
+      box-shadow: 0 8px 24px rgba(2, 132, 199, 0.06);
+    }
+    h2 {
+      margin: 0 0 16px;
+      color: var(--sky-primary);
+      font-size: 20px;
+    }
+    .tester-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    @media (max-width: 780px) {
+      .tester-grid { grid-template-columns: 1fr; }
+    }
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--sky-dark);
+      margin-bottom: 6px;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--sky-border);
+      border-radius: 8px;
+      font-size: 14px;
+      font-family: inherit;
+      margin-bottom: 12px;
+      background: #f8fafc;
+      color: var(--ink);
+    }
+    textarea {
+      font-family: Consolas, monospace;
+      min-height: 118px;
+      resize: vertical;
+    }
+    .btn {
+      display: inline-block;
+      background: var(--sky-bright);
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 11px 22px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn:hover { background: var(--sky-primary); }
+    pre {
+      background: #0f172a;
+      color: #e0f2fe;
+      padding: 16px;
+      border-radius: 10px;
+      overflow-x: auto;
+      font-size: 13px;
+      line-height: 1.5;
+      margin: 0;
+      min-height: 170px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    th, td {
+      text-align: left;
+      padding: 11px 10px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    th {
+      font-size: 12px;
+      text-transform: uppercase;
+      color: #64748b;
+      background: #f8fafc;
+    }
+    .method {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 6px;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--sky-bright);
+    }
+    .method.get { background: var(--sky-dark); }
+    .auth-pill {
+      display: inline-block;
+      background: #e0f2fe;
+      color: var(--sky-dark);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    code {
+      font-family: Consolas, monospace;
+      font-size: 13px;
+      background: #f1f5f9;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .tab-btn {
+      background: #f0f9ff;
+      color: var(--sky-dark);
+      border: 1px solid var(--sky-border);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--sky-bright);
+      color: #fff;
+      border-color: var(--sky-bright);
+    }
+    iframe {
+      width: 100%;
+      height: 520px;
+      border: 1px solid var(--sky-border);
+      border-radius: 12px;
+      background: #f0f9ff;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="pill">Sky Blue &amp; White E-Commerce Backend</div>
+    <h1>REXX MEN'S WEAR API</h1>
+    <p>Node.js + Express + MySQL + Nodemailer Gmail SMTP (STARTTLS Port 587) &bull; OTP Verification &amp; 7 Automated Email Notifications</p>
+  </header>
+
+  <div class="container">
+    <div class="notice">
+      <strong>Hosting Note:</strong> GitHub Pages hosts this static API Explorer &amp; Template Gallery. Your live Node.js backend (<code>backend/server.js</code>) runs on <code>http://localhost:5000</code> locally or on a Node host like <strong>Render</strong> (via <code>render.yaml</code>). Enter your running backend URL below to test live API calls directly from this page.
+    </div>
+
+    <div class="card">
+      <h2>Live API Request Tester</h2>
+      <div class="tester-grid">
+        <div>
+          <label for="baseUrl">Backend Base URL</label>
+          <input id="baseUrl" type="url" value="http://localhost:5000" placeholder="https://rexx-mens-wear-api.onrender.com" />
+
+          <label for="endpointSelect">Endpoint</label>
+          <select id="endpointSelect">
+            <option value="GET|/health">GET /health (Public)</option>
+            <option value="GET|/api/email/health">GET /api/email/health (Internal Key / Admin)</option>
+            <option value="POST|/api/email/send">POST /api/email/send (Custom SMTP Mail)</option>
+            <option value="POST|/api/email/order-status">POST /api/email/order-status (Order Status)</option>
+            <option value="POST|/api/email/admin-notification">POST /api/email/admin-notification (Admin Alert)</option>
+          </select>
+
+          <label for="apiKey">X-Internal-Api-Key (for protected email routes)</label>
+          <input id="apiKey" type="text" placeholder="Enter your INTERNAL_API_KEY" />
+
+          <label for="requestBody">JSON Request Body (for POST)</label>
+          <textarea id="requestBody">{
+  "to": "customer@example.com",
+  "subject": "Welcome to REXX MEN'S WEAR",
+  "message": "Your SMTP API test succeeded!"
+}</textarea>
+
+          <button class="btn" id="sendBtn" type="button">Send API Request</button>
+        </div>
+        <div>
+          <label>Live API JSON Response</label>
+          <pre id="responseBox">{
+  "info": "Click 'Send API Request' to call your running backend."
+}</pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>REST API Endpoints (15 Routes)</h2>
+      <table>
+        <thead>
+          <tr><th>Method</th><th>Endpoint</th><th>Access</th><th>Description</th></tr>
+        </thead>
+        <tbody id="endpointsBody"></tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>Sky Blue + White Email Templates (Interactive Preview)</h2>
+      <div class="tabs" id="templateTabs"></div>
+      <iframe id="templateFrame" title="REXX MEN'S WEAR Email Template Preview"></iframe>
+    </div>
+  </div>
+
+  <script>
+    const ENDPOINTS = [
+      { method: 'GET', path: '/health', auth: 'Public', desc: 'Service uptime & environment status' },
+      { method: 'POST', path: '/api/auth/register', auth: 'Public (Rate Limited)', desc: 'Register customer, save hashed 6-digit OTP (5m), send OTP email' },
+      { method: 'POST', path: '/api/auth/verify-otp', auth: 'Public (Max 5 Attempts)', desc: 'Verify 6-digit OTP, mark verified, send Welcome Email' },
+      { method: 'POST', path: '/api/auth/resend-otp', auth: 'Public (60s Cooldown)', desc: 'Invalidate previous OTPs and send a fresh 6-digit OTP' },
+      { method: 'POST', path: '/api/auth/login', auth: 'Public', desc: 'Authenticate customer and return JWT + verification state' },
+      { method: 'POST', path: '/api/auth/forgot-password', auth: 'Public (Rate Limited)', desc: 'Send 6-digit password reset code email' },
+      { method: 'POST', path: '/api/auth/reset-password', auth: 'Public (Rate Limited)', desc: 'Verify reset code and update password' },
+      { method: 'GET', path: '/api/email/verified-access', auth: 'JWT + Verified Email', desc: 'Verified-customer access gate check' },
+      { method: 'POST', path: '/api/email/welcome', auth: 'JWT + Verified Email', desc: 'Send Welcome Email' },
+      { method: 'POST', path: '/api/email/order-confirmation', auth: 'JWT + Verified Email', desc: 'Send Order Confirmation + optional Admin Alert' },
+      { method: 'POST', path: '/api/email/payment-success', auth: 'JWT + Verified Email', desc: 'Send Payment Receipt Email' },
+      { method: 'GET', path: '/api/email/health', auth: 'Admin JWT or X-Internal-Api-Key', desc: 'Verify Gmail STARTTLS SMTP connection' },
+      { method: 'POST', path: '/api/email/send', auth: 'Admin JWT or X-Internal-Api-Key', desc: 'Send a custom branded SMTP email (to, subject, message/html)' },
+      { method: 'POST', path: '/api/email/order-status', auth: 'Admin JWT or X-Internal-Api-Key', desc: 'Send Order Status Update Email' },
+      { method: 'POST', path: '/api/email/admin-notification', auth: 'Admin JWT or X-Internal-Api-Key', desc: 'Send Admin Operations Alert Email' }
+    ];
+
+    const tbody = document.getElementById('endpointsBody');
+    ENDPOINTS.forEach((ep) => {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td><span class="method ${ep.method === 'GET' ? 'get' : ''}">${ep.method}</span></td>
+        <td><code>${ep.path}</code></td>
+        <td><span class="auth-pill">${ep.auth}</span></td>
+        <td>${ep.desc}</td>
+      `;
+      tbody.appendChild(tr);
+    });
+
+    const SAMPLES = {
+      'POST|/api/email/send': {
+        to: 'customer@example.com',
+        subject: "Welcome to REXX MEN'S WEAR",
+        message: 'Your SMTP API request worked successfully!'
+      },
+      'POST|/api/email/order-status': {
+        to: 'customer@example.com',
+        customerName: 'Aarav Sharma',
+        orderNumber: 'RX-2048',
+        status: 'Shipped',
+        statusMessage: "Your REXX MEN'S WEAR order is on the way!",
+        trackingNumber: 'RXTRK8849201'
+      },
+      'POST|/api/email/admin-notification': {
+        eventType: 'New Order',
+        eventTitle: 'Order #RX-2048 Confirmed',
+        summary: 'Customer Aarav Sharma placed an order for $298.00.',
+        details: { Order: '#RX-2048', Total: '$298.00' }
+      }
+    };
+
+    const endpointSelect = document.getElementById('endpointSelect');
+    const requestBody = document.getElementById('requestBody');
+    endpointSelect.addEventListener('change', () => {
+      const sample = SAMPLES[endpointSelect.value];
+      if (sample) requestBody.value = JSON.stringify(sample, null, 2);
+    });
+
+    document.getElementById('sendBtn').addEventListener('click', async () => {
+      const baseUrl = document.getElementById('baseUrl').value.replace(/\/$/, '');
+      const [method, path] = endpointSelect.value.split('|');
+      const apiKey = document.getElementById('apiKey').value.trim();
+      const responseBox = document.getElementById('responseBox');
+
+      responseBox.textContent = 'Sending request to ' + baseUrl + path + '...';
+
+      const headers = {};
+      if (apiKey) headers['X-Internal-Api-Key'] = apiKey;
+
+      const options = { method, headers };
+      if (method === 'POST') {
+        headers['Content-Type'] = 'application/json';
+        options.body = requestBody.value;
+      }
+
+      try {
+        const res = await fetch(baseUrl + path, options);
+        const data = await res.json();
+        responseBox.textContent = JSON.stringify(data, null, 2);
+      } catch (err) {
+        responseBox.textContent = JSON.stringify({
+          error: 'Could not reach ' + baseUrl + path,
+          detail: err.message,
+          hint: 'Start backend/server.js locally on port 5000 or enter your deployed Render URL.'
+        }, null, 2);
+      }
+    });
+
+    function wrapEmail(subtitle, bodyHtml) {
+      return `<!DOCTYPE html><html><body style="margin:0;padding:24px;background:#F0F9FF;font-family:'Segoe UI',Arial,sans-serif;color:#0F172A;">
+        <div style="max-width:560px;margin:0 auto;background:#FFF;border:1px solid #BAE6FD;border-radius:16px;overflow:hidden;">
+          <div style="background:linear-gradient(135deg,#0284C7,#0EA5E9);padding:26px;text-align:center;color:#FFF;">
+            <div style="display:inline-block;background:#FFF;color:#0284C7;font-weight:800;font-size:12px;padding:5px 12px;border-radius:999px;margin-bottom:8px;">RM</div>
+            <div style="font-size:22px;font-weight:800;letter-spacing:3px;">REXX MEN'S WEAR</div>
+            <div style="font-size:11px;letter-spacing:2px;color:#E0F2FE;margin-top:6px;text-transform:uppercase;">${subtitle}</div>
+          </div>
+          <div style="padding:28px;">${bodyHtml}</div>
+          <div style="background:#F0F9FF;padding:16px;border-top:1px solid #BAE6FD;text-align:center;font-size:12px;color:#64748B;">&copy; 2026 REXX MEN'S WEAR</div>
+        </div>
+      </body></html>`;
+    }
+
+    const TEMPLATES = [
+      {
+        label: 'Welcome Email',
+        html: wrapEmail('Account Active', `
+          <h2 style="margin:0 0 10px;">Welcome to REXX MEN'S WEAR, Aarav!</h2>
+          <p style="color:#475569;line-height:1.6;">Your email is verified. Explore our 3D tailored menswear showroom and limited drops.</p>
+          <p style="text-align:center;margin:24px 0 0;"><a href="#" style="display:inline-block;background:#0EA5E9;color:#FFF;text-decoration:none;font-weight:700;padding:12px 28px;border-radius:10px;">Explore Collection</a></p>
+        `)
+      },
+      {
+        label: 'OTP Verification',
+        html: wrapEmail('Account Security', `
+          <h2 style="margin:0 0 10px;">Verify Your Email Address</h2>
+          <p style="color:#475569;">Use this 6-digit OTP within <strong>5 minutes</strong>:</p>
+          <div style="background:#F0F9FF;border:2px dashed #38BDF8;border-radius:12px;padding:18px;text-align:center;font-size:32px;font-weight:800;letter-spacing:8px;color:#0284C7;font-family:monospace;">482910</div>
+        `)
+      },
+      {
+        label: 'Order Confirmation',
+        html: wrapEmail('Order #RX-2048', `
+          <h2 style="margin:0 0 10px;">Thank you for your order, Aarav!</h2>
+          <table width="100%" cellspacing="0" cellpadding="8" style="border:1px solid #E2E8F0;border-radius:8px;font-size:14px;">
+            <tr style="background:#F0F9FF;color:#0284C7;"><th align="left">Item</th><th align="center">Qty</th><th align="right">Price</th></tr>
+            <tr><td><strong>VIZN Sky Thorn Polo</strong></td><td align="center">1</td><td align="right">$140.00</td></tr>
+            <tr><td><strong>Aura Gothic Cross Longsleeve</strong></td><td align="center">1</td><td align="right">$110.00</td></tr>
+            <tr style="font-weight:700;"><td colspan="2">Total</td><td align="right" style="color:#0284C7;">$250.00</td></tr>
+          </table>
+        `)
+      },
+      {
+        label: 'Payment Success',
+        html: wrapEmail('Official Receipt', `
+          <h2 style="margin:0 0 8px;text-align:center;">$250.00 Paid</h2>
+          <p style="text-align:center;color:#475569;">Order <strong>#RX-2048</strong> &bull; Transaction <code>TXN-98451209</code> &bull; Visa &bull;&bull;&bull;&bull; 4242</p>
+        `)
+      },
+      {
+        label: 'Order Status',
+        html: wrapEmail('Shipment Update', `
+          <h2 style="margin:0 0 10px;">Status: Shipped</h2>
+          <p style="color:#475569;">Order <strong>#RX-2048</strong> is in transit via REXX Express Air.<br/>Tracking: <code>RXTRK8849201</code></p>
+        `)
+      },
+      {
+        label: 'Password Reset',
+        html: wrapEmail('Password Recovery', `
+          <h2 style="margin:0 0 10px;">Reset Your Password</h2>
+          <p style="color:#475569;">Enter this reset code within <strong>15 minutes</strong>:</p>
+          <div style="background:#F0F9FF;border:2px dashed #38BDF8;border-radius:12px;padding:16px;text-align:center;font-size:28px;font-weight:800;letter-spacing:8px;color:#0284C7;font-family:monospace;">739201</div>
+        `)
+      },
+      {
+        label: 'Admin Notification',
+        html: wrapEmail('Admin Operations Alert', `
+          <h2 style="margin:0 0 10px;">New Order #RX-2048 Placed</h2>
+          <p style="color:#475569;">Verified customer Aarav Sharma placed a $250.00 order on the 3D storefront.</p>
+        `)
+      }
+    ];
+
+    const tabsEl = document.getElementById('templateTabs');
+    const frameEl = document.getElementById('templateFrame');
+    TEMPLATES.forEach((tpl, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'tab-btn' + (idx === 0 ? ' active' : '');
+      btn.textContent = tpl.label;
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        frameEl.srcdoc = tpl.html;
+      });
+      tabsEl.appendChild(btn);
+    });
+    frameEl.srcdoc = TEMPLATES[0].html;
+  </script>
+</body>
+</html>

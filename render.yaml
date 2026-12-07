@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: rexx-mens-wear-api
+    runtime: node
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: SMTP_HOST
+        value: smtp.gmail.com
+      - key: SMTP_PORT
+        value: "587"
+      - key: SMTP_SECURE
+        value: "false"
+      - key: EMAIL_FROM_NAME
+        value: REXX MEN'S WEAR
+      - key: DB_PORT
+        value: "3306"
+      - key: DB_NAME
+        value: rexx_shop
+      - key: JWT_SECRET
+        generateValue: true
+      - key: OTP_HASH_SECRET
+        generateValue: true
+      - key: INTERNAL_API_KEY
+        generateValue: true
